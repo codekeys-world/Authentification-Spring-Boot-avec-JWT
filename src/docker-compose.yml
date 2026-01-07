@@ -1,0 +1,27 @@
+# Use root/example as user/password credentials
+services:
+  db:
+    container_name: mariadb-12.2.1-ubi10-rc
+    image: mariadb:12.2.1-ubi10-rc
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: example
+    ports:
+      - "9080:3306"
+  adminer:
+    container_name: adminer-5.4.1
+    image: adminer:5.4.1
+    restart: always
+    ports:
+      - "9081:8080"
+  smtp4dev:
+    container_name: rnwood-smtp4dev-v3
+    image: rnwood/smtp4dev:v3
+    restart: always
+    ports:
+      # Change the number before : to the port the web interface should be accessible on
+      # Add 127.0.0.1: prefix for localhost-only access (recommended for security)
+      - '9050:80'
+      # Change the number before : to the port the SMTP server should be accessible on
+      # Add 127.0.0.1: prefix for localhost-only access (recommended for security)
+      - '9025:25'
