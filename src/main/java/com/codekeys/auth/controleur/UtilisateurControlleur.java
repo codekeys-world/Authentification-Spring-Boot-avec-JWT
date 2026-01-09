@@ -62,4 +62,15 @@ public class UtilisateurControlleur {
         this.jwtService.deconnexion();
     }
 
+    @PostMapping(path = "modifier-mot-de-passe")
+    public String modifierMotDePasse(@RequestBody Map<String, String> modificationParametres) {
+        return this.utilisateurService.modifierMotDePasse(modificationParametres.get("email"));
+    }
+
+    //String email, String code, String password, String passwordConfirmation
+    @PostMapping(path = "reinitialiser-mot-de-passe")
+    public void reinitialiserMotDePasse(@RequestBody Map<String, String> modificationParametres) {
+        this.utilisateurService.reinitialiserMotDePasse(modificationParametres);
+    }
+
 }

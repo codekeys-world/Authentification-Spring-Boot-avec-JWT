@@ -31,6 +31,8 @@ public class ConfigurationSecuriteApplication {
                                 requests.requestMatchers(POST, "/inscription").permitAll()
                                                 .requestMatchers(POST, "/activation").permitAll()
                                         .requestMatchers(POST, "/connexion").permitAll()
+                                        .requestMatchers(POST, "/modifier-mot-de-passe").permitAll()
+                                        .requestMatchers(POST, "/reinitialiser-mot-de-passe").permitAll()
                                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(this.jwtFilter, UsernamePasswordAuthenticationFilter.class)
