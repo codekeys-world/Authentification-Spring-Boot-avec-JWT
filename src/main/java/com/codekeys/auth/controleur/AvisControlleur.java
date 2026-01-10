@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("avis")
@@ -18,4 +20,13 @@ public class AvisControlleur {
     {
         return this.avisService.enregistrer(avis);
     }
+
+
+    @GetMapping
+    public List<Avis> liste()
+    {
+        return this.avisService.liste();
+    }
+
+
 }

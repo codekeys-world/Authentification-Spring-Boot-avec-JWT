@@ -1,0 +1,60 @@
+###
+
+POST http://localhost:8080/api/inscription
+Content-Type: application/json
+
+{
+  "nom": "Mama Bino",
+  "prenom": "DAOU",
+  "email": "codekeys.dev@gmail.com",
+  "password": "7973M@ma"
+}
+
+###
+POST http://localhost:8080/api/activation
+Content-Type: application/json
+
+{
+  "code" : 123456
+}
+
+###
+POST http://localhost:8080/api/connexion
+Content-Type: application/json
+
+{
+  "email": "codekeys.dev@gmail.com",
+  "password": "123456"
+}
+
+###
+
+//Login Admin
+POST http://localhost:8080/api/connexion
+Content-Type: application/json
+
+{
+  "email": "admin.codekeys.dev@gmail.com",
+  "password": "admin"
+}
+
+###
+
+//Login Mamanger
+POST http://localhost:8080/api/connexion
+Content-Type: application/json
+
+{
+  "email": "manager.codekeys.dev@gmail.com",
+  "password": "manager"
+}
+
+//LISTE utilisateur
+###
+GET http://localhost:8080/api/utilisateur
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJtYW5hZ2VyLmNvZGVrZXlzLmRldkBnbWFpbC5jb20iLCJleHAiOjE3NjgwMTQwMTQsIm5vbSI6Im1hbmFnZXIgbWFuYWdlciJ9.UluPA5NXZBaV9_IxXwIRUAeC_8V74OXvoIi4EJM_Kp2NAAlslDg_AkF5noZ5hRU2DEm6JR47pJwrS1xQyY2djg
+
+{}
+
+###

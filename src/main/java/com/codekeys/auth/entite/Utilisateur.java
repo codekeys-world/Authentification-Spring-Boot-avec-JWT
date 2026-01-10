@@ -2,6 +2,7 @@ package com.codekeys.auth.entite;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.jspecify.annotations.Nullable;
@@ -14,6 +15,8 @@ import java.util.List;
 
 import static jakarta.persistence.CascadeType.DETACH;
 
+
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
@@ -33,7 +36,7 @@ public class Utilisateur implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_"+this.role.getLibelle()));
+        return this.role.getLibelle().getAuthorities();
     }
 
     @Override

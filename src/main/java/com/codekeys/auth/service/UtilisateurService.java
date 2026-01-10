@@ -15,6 +15,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -102,5 +103,9 @@ public class UtilisateurService implements UserDetailsService {
     @Scheduled(cron = "0 */1 * * * *")
     public void suppimerValidationMotDePasseUtiliser(){
         this.motDePasseOublierRepository.deleteAllByEstUtiliser(true);
+    }
+
+    public List<Utilisateur> liste() {
+        return this.utilisateurRepository.findAll();
     }
 }

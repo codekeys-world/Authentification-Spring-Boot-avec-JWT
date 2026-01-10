@@ -1,0 +1,27 @@
+###
+POST http://localhost:8080/api/avis
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3NjgwMTEyMTUsInN1YiI6Im1hbmFnZXIuY29kZWtleXMuZGV2QGdtYWlsLmNvbSIsIm5vbSI6Im1hbmFnZXIgbWFuYWdlciJ9.BYC8zyVHg6p8h6Mk64JJ8_rMKkGG_UdwmWp3Gji_gzpnE-J8Ylz5yvBys_6ZLrH0SiaCv9URQKxhCAH3Af06uA
+
+{
+  "message": "Tres belle formation",
+  "type": "SUCCESS"
+}
+
+###
+
+GET http://localhost:8080/api/avis
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3NjgwMDk4NjYsInN1YiI6ImFkbWluLmNvZGVrZXlzLmRldkBnbWFpbC5jb20iLCJub20iOiJhZG1pbiBhZG1pbiJ9.Ya999SC-usSwi-KAHQ5XONckM8wR2b84ApMy41IynO4oC1Vb6IetQu7z1MMV5mDpzXq8ZSLqzdDvnG5taVnXxw
+
+{
+}
+###
+
+//Liste avis administrateur
+GET http://localhost:8080/api/avis
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJleHAiOjE3NjgwMTEyMTUsInN1YiI6Im1hbmFnZXIuY29kZWtleXMuZGV2QGdtYWlsLmNvbSIsIm5vbSI6Im1hbmFnZXIgbWFuYWdlciJ9.BYC8zyVHg6p8h6Mk64JJ8_rMKkGG_UdwmWp3Gji_gzpnE-J8Ylz5yvBys_6ZLrH0SiaCv9URQKxhCAH3Af06uA
+
+{}
+###
