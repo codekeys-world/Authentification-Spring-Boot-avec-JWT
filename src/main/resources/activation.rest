@@ -1,0 +1,8 @@
+POST http://localhost:8080/api/activation
+Content-Type: application/json
+
+{
+  "code" : 794360448
+}
+
+###

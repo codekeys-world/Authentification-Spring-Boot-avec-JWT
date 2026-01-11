@@ -11,6 +11,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 
 import java.io.IOException;
 
@@ -18,6 +19,7 @@ import java.io.IOException;
 @RequiredArgsConstructor
 @Service
 public class JwtFilter extends OncePerRequestFilter {
+    private HandlerExceptionResolver exceptionResolver;
     private final JwtService jwtService;
     private final UtilisateurService utilisateurService;
     @Override
@@ -27,18 +29,22 @@ public class JwtFilter extends OncePerRequestFilter {
         boolean isExpired = true;
         token = request.getHeader("Authorization");
         Jwt tokenBdd = null;
-        if(token != null && token.startsWith("Bearer ")){
-            token = token.substring(7);
-            username = this.jwtService.extractUsername(token);
-            isExpired = this.jwtService.isTokenExpired(token);
-            tokenBdd = this.jwtService.findTokenByValue(token, false, false);
-        }
+        try {
+            if (token != null && token.startsWith("Bearer ")) {
+                token = token.substring(7);
+                username = this.jwtService.extractUsername(token);
+                isExpired = this.jwtService.isTokenExpired(token);
+                tokenBdd = this.jwtService.findTokenByValue(token, false, false);
+            }
 
-        if(username != null && !isExpired && tokenBdd.getUtilisateur().getUsername().equals(username) && SecurityContextHolder.getContext().getAuthentication() == null){
-            Utilisateur utilisateur = (Utilisateur) this.utilisateurService.loadUserByUsername(username);
-            UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(utilisateur, null, utilisateur.getAuthorities());
-            SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
+            if (username != null && !isExpired && tokenBdd.getUtilisateur().getUsername().equals(username) && SecurityContextHolder.getContext().getAuthentication() == null) {
+                Utilisateur utilisateur = (Utilisateur) this.utilisateurService.loadUserByUsername(username);
+                UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(utilisateur, null, utilisateur.getAuthorities());
+                SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
+            }
+            filterChain.doFilter(request, response);
+        }catch (Exception exception) {
+            this.exceptionResolver.resolveException(request, response, null, exception);
         }
-        filterChain.doFilter(request, response);
     }
 }

@@ -35,7 +35,8 @@ public class AuthApplication implements CommandLineRunner {
         Role roleAdministrateur = Role.builder()
                 .libelle(ADMINISTRATEUR)
                 .build();
-        roleAdministrateur = roleRepository.save(roleAdministrateur);
+        roleAdministrateur = this.roleRepository.findByLibelle(ADMINISTRATEUR).orElse(roleAdministrateur);
+        this.roleRepository.save(roleAdministrateur);
         Utilisateur admin = Utilisateur.builder()
                 .nom("admin")
                 .prenom("admin")
@@ -51,7 +52,8 @@ public class AuthApplication implements CommandLineRunner {
         Role roleManager = Role.builder()
                 .libelle(MANAGER)
                 .build();
-        roleManager = roleRepository.save(roleManager);
+        roleManager = this.roleRepository.findByLibelle(MANAGER).orElse(roleManager);
+        this.roleRepository.save(roleManager);
         Utilisateur manager = Utilisateur.builder()
                 .nom("manager")
                 .prenom("manager")

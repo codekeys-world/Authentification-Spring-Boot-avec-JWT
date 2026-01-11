@@ -19,6 +19,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import static com.codekeys.auth.entite.TypeDeRole.ADMINISTRATEUR;
+import static com.codekeys.auth.entite.TypeDeRole.UTILISATEUR;
 import static java.time.temporal.ChronoUnit.MINUTES;
 
 @Transactional
@@ -44,8 +46,15 @@ public class UtilisateurService implements UserDetailsService {
     @Transactional
     public Utilisateur inscription(Utilisateur utilisateur) {
         Role role = new Role();
-        role.setLibelle(TypeDeRole.UTILISATEUR);
-        utilisateur.setRole(role);
+        if(utilisateur.getRole() != null && utilisateur.getRole().getLibelle().equals(ADMINISTRATEUR)) {
+            role.setLibelle(ADMINISTRATEUR);
+            utilisateur.setRole(role);
+            utilisateur.setEstActif(true);
+        }
+        if(utilisateur.getRole() != null && utilisateur.getRole().getLibelle().equals(UTILISATEUR)) {
+            role.setLibelle(UTILISATEUR);
+            utilisateur.setRole(role);
+        }
         role = this.roleRepository.save(role);
         utilisateur.setPassword(bCryptPasswordEncoder.encode(utilisateur.getPassword()));
         Utilisateur utilisateurEnregistrer = this.utilisateurRepository.save(utilisateur);

@@ -1,0 +1,11 @@
+POST http://localhost:8080/api/inscription
+Content-Type: application/json
+
+{
+  "nom": "Mama Bino",
+  "prenom": "DAOU",
+  "email": "codekeys.dev@gmail.com",
+  "password": "7973M@ma"
+}
+
+###
